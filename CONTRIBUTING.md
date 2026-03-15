@@ -78,16 +78,25 @@ sst-monorepo/
 
 ## Commit Messages
 
-Use conventional commits format:
-- `feat:` New feature
-- `fix:` Bug fix
-- `docs:` Documentation changes
-- `style:` Code style changes (formatting)
-- `refactor:` Code refactoring
-- `test:` Adding tests
-- `chore:` Maintenance tasks
+Use conventional commits with emoji (English):
 
-Example: `feat: add user profile page`
+| Emoji | Type     | Use for                    |
+|-------|----------|----------------------------|
+| ✨    | `feat:`  | New feature                |
+| 🐛    | `fix:`   | Bug fix                    |
+| 📝    | `docs:`  | Documentation changes      |
+| 🎨    | `style:` | Formatting, no code change |
+| ♻️    | `refactor:` | Code refactoring       |
+| 🧪    | `test:`  | Adding or updating tests   |
+| 🔧    | `chore:` | Dependencies, tooling      |
+
+**Examples:** `✨ feat: add user profile page` · `🐛 fix: login redirect loop`
+
+**Push with one command:**
+```bash
+pnpm push "✨ feat: add product page"
+```
+(Stages all, commits, pushes to origin.)
 
 
 

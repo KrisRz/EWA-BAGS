@@ -35,6 +35,7 @@
     "test:e2e:debug": "playwright test --debug",
     "codegen": "pnpm --filter @sst-monorepo/graphql codegen",
     "codegen:watch": "pnpm --filter @sst-monorepo/graphql codegen:watch",
+    "push": "node scripts/git-push.mjs",
     "prepare": "husky"
   },
   "keywords": [],
