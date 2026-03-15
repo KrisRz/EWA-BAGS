@@ -1,0 +1,10 @@
+# Placeholder for pearl-satchel-1.jpg
+# This file represents a product image that needs to be uploaded
+# Replace this file with the actual product photo
+# Recommended size: 800x800px or higher
+# Format: JPG or PNG
+# File size: Under 2MB for web optimization
+
+Product: pearl-satchel
+Status: Missing - needs actual photo upload
+Category: Bags Collection

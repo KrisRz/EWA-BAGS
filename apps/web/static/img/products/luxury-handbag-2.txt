@@ -1,0 +1,27 @@
+# Product Image: luxury-handbag-2.jpg
+# Product: luxury-handbag
+# Image Number: 2 of 6
+# Status: Missing - needs actual photo upload
+
+## Image Requirements:
+- Size: 800x800px minimum (square format preferred)
+- Format: JPG or PNG
+- File Size: Under 2MB
+- Quality: High resolution, sharp focus
+- Background: Clean, neutral background
+
+## Photography Guidelines:
+- Lighting: Natural light or professional studio lighting
+- Angle: 3/4 angle - showing depth and structure
+- Details: Show texture, hardware, and craftsmanship
+- Consistency: Same lighting and background as other images
+
+## Upload Instructions:
+1. Take/obtain high-quality product photo
+2. Edit to meet specifications above
+3. Replace this .txt file with actual .jpg image
+4. Test image loading in the application
+
+Product: luxury-handbag
+Image: 2/6
+Category: Bags Collection

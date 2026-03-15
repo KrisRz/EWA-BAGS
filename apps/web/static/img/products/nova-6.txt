@@ -1,0 +1,27 @@
+# Product Image: nova-6.jpg
+# Product: nova
+# Image Number: 6 of 6
+# Status: Missing - needs actual photo upload
+
+## Image Requirements:
+- Size: 800x800px minimum (square format preferred)
+- Format: JPG or PNG
+- File Size: Under 2MB
+- Quality: High resolution, sharp focus
+- Background: Clean, neutral background
+
+## Photography Guidelines:
+- Lighting: Natural light or professional studio lighting
+- Angle: Lifestyle shot - product in use context
+- Details: Show texture, hardware, and craftsmanship
+- Consistency: Same lighting and background as other images
+
+## Upload Instructions:
+1. Take/obtain high-quality product photo
+2. Edit to meet specifications above
+3. Replace this .txt file with actual .jpg image
+4. Test image loading in the application
+
+Product: nova
+Image: 6/6
+Category: Macramé Collection

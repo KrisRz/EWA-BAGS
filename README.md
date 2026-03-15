@@ -79,7 +79,7 @@ pnpm sst deploy
 pnpm dev:local
 ```
 
-**Note**: `.env` file is only needed for `dev:local`. Use `pnpm dev` to avoid manual setup.
+**Note**: `.env` file is only needed for `dev:local`. Use `pnpm dev` to avoid manual setup
 
 ### 4. Deploy Infrastructure (Production)
 

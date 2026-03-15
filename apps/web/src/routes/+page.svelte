@@ -1,87 +1,83 @@
 <svelte:head>
-  <title>SST Monorepo Starter - Modern Full-Stack Template</title>
-  <meta name="description" content="A modern, production-ready starter template for building full-stack applications with SvelteKit, AWS AppSync, Cognito, and DynamoDB. Build your next application faster." />
+	<title>Eva Bags Handmade Bags</title>
+	<meta name="description" content="Luxury handmade bags and macramé designs crafted in the UK." />
 </svelte:head>
 
 <script lang="ts">
-import { goto } from '$app/navigation';
-import { Button } from '$lib/components/ui/button/index.js';
-import { Card, CardDescription, CardHeader, CardTitle } from '$lib/components/ui/card/index.js';
+	import { goto } from '$app/navigation';
+	import { basket } from '$lib/stores/basket';
+	import { bestsellers, PLACEHOLDER_IMG } from '$lib/data/products';
+
+	function addToBasket(product: { name: string; price: number; image: string }) {
+		basket.add({ name: product.name, price: product.price, img: product.image });
+		alert(`${product.name} added to basket!`);
+	}
 </script>
 
-<div class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
-  <div class="absolute inset-0 overflow-hidden">
-    <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
-    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
-  </div>
-  
-  <div class="container mx-auto px-4 py-20 relative z-10">
-    <div class="max-w-4xl mx-auto text-center">
-      <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">
-        <span class="bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
-          SST Monorepo Starter
-        </span>
-      </h1>
-      
-      <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-12 leading-relaxed">
-        A modern starter template with SvelteKit, AWS AppSync, Cognito, and DynamoDB.
-        Build your next application faster.
-      </p>
+<section class="hero">
+	<h1>Handmade Bags</h1>
+	<p>Luxury handmade bags and macramé designs crafted in the UK.</p>
+	<a href="/shop-all" class="btn">Shop Now</a>
+	<a href="/bags-collection" class="btn" style="margin-left: 10px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5)">Bags Collection</a>
+	<a href="/macrame-collection" class="btn" style="margin-left: 10px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5)">Macramé Collection</a>
+</section>
 
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <Button
-          onclick={() => goto('/login')}
-          size="lg"
-          class="px-8 py-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl shadow-2xl hover:shadow-purple-500/50 transform hover:scale-105 transition-all duration-300"
-        >
-          Get Started
-        </Button>
-      </div>
+<section class="container" aria-label="Collections">
+	<div class="grid">
+		<div class="card">
+			<a href="/bags-collection">
+				<img src="/img/products/hero-bags.jpg" alt="Collection Bags" />
+			</a>
+			<div class="card__body">
+				<h3 class="title">Bags Collection</h3>
+				<p>Discover our range of handmade bags.</p>
+				<a href="/bags-collection" class="btn" style="margin-top: 10px; display: inline-block">View Collection</a>
+			</div>
+		</div>
+		<div class="card">
+			<a href="/macrame-collection">
+				<img src="/img/products/hero-macrame.jpg" alt="Collection Macrame" />
+			</a>
+			<div class="card__body">
+				<h3 class="title">Macramé Collection</h3>
+				<p>Unique pieces made with macramé cord.</p>
+				<a href="/macrame-collection" class="btn" style="margin-top: 10px; display: inline-block">View Collection</a>
+			</div>
+		</div>
+	</div>
+</section>
 
-      <div class="grid md:grid-cols-3 gap-6 mt-20">
-        <Card class="bg-white/5 backdrop-blur-lg rounded-3xl border-0">
-          <CardHeader>
-            <CardTitle class="text-white">Authentication</CardTitle>
-            <CardDescription class="text-gray-300">AWS Cognito integration with email verification</CardDescription>
-          </CardHeader>
-        </Card>
+<section class="container" id="bestsellers" aria-label="Bestsellers">
+	<div class="section-head">
+		<h2>Bestsellers</h2>
+		<a href="/shop-all" class="muted">Shop all →</a>
+	</div>
+	<div class="grid">
+		{#each bestsellers as product}
+			<article class="card">
+				<div class="product-image-container" role="button" tabindex="0" onclick={() => goto(`/product/${product.slug}`)} onkeydown={(e) => e.key === 'Enter' && goto(`/product/${product.slug}`)}>
+					<img src={product.image} alt={product.name} class="product-image" onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)} />
+				</div>
+				<div class="card__body">
+					<h3 class="title">{product.name}</h3>
+					<div class="price">£{product.price}</div>
+				</div>
+				<div class="card__actions">
+					<a class="btn" href="/product/{product.slug}">View</a>
+					<button
+						class="btn add-to-basket"
+						type="button"
+						onclick={() => addToBasket({ name: product.name, price: product.price, image: product.image })}
+					>
+						Add to Bag
+					</button>
+				</div>
+			</article>
+		{/each}
+	</div>
+</section>
 
-        <Card class="bg-white/5 backdrop-blur-lg rounded-3xl border-0">
-          <CardHeader>
-            <CardTitle class="text-white">GraphQL API</CardTitle>
-            <CardDescription class="text-gray-300">AppSync with JavaScript resolvers</CardDescription>
-          </CardHeader>
-        </Card>
-
-        <Card class="bg-white/5 backdrop-blur-lg rounded-3xl border-0">
-          <CardHeader>
-            <CardTitle class="text-white">Database</CardTitle>
-            <CardDescription class="text-gray-300">DynamoDB with single-table design</CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
-    </div>
-  </div>
-</div>
-
-<style>
-  @keyframes blob {
-    0%, 100% {
-      transform: translate(0, 0) scale(1);
-    }
-    33% {
-      transform: translate(30px, -50px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-  }
-  
-  .animate-blob {
-    animation: blob 7s infinite;
-  }
-  
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
-</style>
+<section class="story">
+	<h2>Our Story</h2>
+	<p>Eva Bags Handmade Bags is a UK-based studio crafting unique handbags and macramé designs. Each piece is handmade with precision and care, bringing timeless elegance to your everyday style.</p>
+</section>
