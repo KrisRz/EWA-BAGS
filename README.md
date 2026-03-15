@@ -74,6 +74,33 @@ pnpm dev
 
 ---
 
+## 🚀 Enterprise CI/CD Pipeline and deploy
+
+CI/CD is powered by **GitHub Actions** and runs on every push and pull request to `main` and `develop`.
+
+| Stage | What runs |
+|-------|-----------|
+| 🔍 **Lint & typecheck** | `pnpm codegen` → `pnpm lint` → `pnpm typecheck` |
+| 🧪 **Test** | `pnpm test` (unit tests) |
+| 📦 **Build** | `pnpm build` (frontend production build) |
+
+- **Triggers:** push to `main` / `develop`, and any pull request targeting these branches.
+- **Runtime:** Ubuntu, Node 22, pnpm 10 with lockfile cache.
+- **Status:** The [CI badge](https://github.com/wieczor26/EWA-BAGS/actions/workflows/ci.yml) at the top of this README shows the latest run.
+
+**Deploy (manual or via your own workflow):**
+
+| Environment | Command | Notes |
+|-------------|---------|--------|
+| 🟢 **Dev / staging** | `pnpm sst deploy` or `pnpm sst deploy --stage staging` | Deploys infra + app to AWS (SST/Pulumi). |
+| 🟢 **Production** | `pnpm sst deploy --stage prod` | Use a dedicated stage and secrets. |
+| 📜 **IaC (Terraform)** | Per architecture: Terraform manages API Gateway, Lambda, DynamoDB, SES, SNS, Route53. | Run from your Terraform workflow (e.g. `terraform apply`) for full control. |
+
+- **First deploy:** ~5–10 min (creates all resources). Later deploys: ~2–5 min when only app or config changes.
+- **Recommendation:** Run CI on every PR; gate merges on passing lint, typecheck, test, and build. Trigger deploy from `main` (or a release workflow) after merge.
+
+---
+
 ## 🏗️ Architecture Overview
 
 High-level architecture: frontend (Astro + React), chatbot widget, Webiny CMS, API Gateway, Lambda, DynamoDB, SES/SNS, CloudFront/S3, Route53, and Terraform IaC.
