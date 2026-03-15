@@ -76,57 +76,34 @@ pnpm dev
 
 ## 🏗️ Architecture Overview
 
-EWA BAGS runs as a **serverless full-stack** app: SvelteKit in the browser and on the edge, AWS AppSync (GraphQL) as the API, Cognito for identity, and DynamoDB for data. Everything is defined as code with SST and deployed to AWS without managing servers.
-
-```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│   Browser   │────▶│  CloudFront │────▶│  SvelteKit  │
-│  (SPA/SSR)  │     │   + S3      │     │   (hosted)  │
-└──────┬──────┘     └─────────────┘     └──────┬──────┘
-       │                                        │
-       │ Auth (OIDC)                    GraphQL │
-       ▼                                        ▼
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│   Cognito   │     │  AppSync    │────▶│  DynamoDB   │
-│ (User Pool) │     │  (GraphQL)  │     │ (single tbl)│
-└─────────────┘     └─────────────┘     └─────────────┘
-```
-
----
-
-## 🔐 OIDC Authentication Flow
-
-Login uses **OpenID Connect (OIDC)** with AWS Cognito as the Identity Provider. The frontend never handles passwords directly; it redirects to Cognito and receives tokens (ID, Access, Refresh) used for API calls.
+High-level architecture: frontend (Astro + React), chatbot widget, Webiny CMS, API Gateway, Lambda, DynamoDB, SES/SNS, CloudFront/S3, Route53, and Terraform IaC.
 
 ```mermaid
-sequenceDiagram
-    participant User
-    participant App as SvelteKit App
-    participant Cognito as Cognito (OIDC IdP)
-    participant API as AppSync API
-
-    User->>App: Visit /login or protected route
-    App->>Cognito: Redirect to /oauth2/authorize
-    Cognito->>User: Show login/signup UI
-    User->>Cognito: Credentials
-    Cognito->>App: Redirect with auth code
-    App->>Cognito: Exchange code for tokens
-    Cognito->>App: ID token, Access token, Refresh token
-    App->>App: Store tokens (memory / secure storage)
-    User->>App: Request protected resource
-    App->>API: GraphQL + Authorization: Bearer &lt;Access token&gt;
-    API->>Cognito: Validate token (JWT)
-    API->>App: Data
-    App->>User: Render content
+graph TB
+    A[Frontend - Astro + React] --> B[Chatbot Widget]
+    A --> L[Webiny GraphQL API]
+    B --> C[API Gateway]
+    C --> D[Lambda Functions]
+    D --> E[DynamoDB]
+    D --> F[SES - Email]
+    D --> G[SNS - SMS]
+    
+    L --> M[Webiny Admin Panel]
+    M --> N[Brenda - Content Editor]
+    
+    H[CloudFront CDN] --> A
+    I[S3 Static Hosting] --> H
+    J[Route53 DNS] --> H
+    J --> O[cms.domain.com - CMS Access]
+    J --> P[api.domain.com - GraphQL API]
+    
+    K[Terraform IaC] --> C
+    K --> D
+    K --> E
+    K --> F
+    K --> G
+    K --> J
 ```
-
-| Step | Description |
-|------|-------------|
-| 1️⃣ | User hits login or a protected route; app redirects to Cognito Hosted UI. |
-| 2️⃣ | User signs in (or signs up) on Cognito; Cognito returns an **authorization code** to the app. |
-| 3️⃣ | App exchanges the code for **ID**, **Access**, and **Refresh** tokens (server-side or via Cognito SDK). |
-| 4️⃣ | App stores tokens and sends the **Access token** in `Authorization` header to AppSync. |
-| 5️⃣ | AppSync validates the JWT with Cognito and runs resolvers; frontend gets data. |
 
 ---
 
