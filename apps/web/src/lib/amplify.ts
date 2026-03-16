@@ -45,8 +45,11 @@ async function initializeAmplify(): Promise<void> {
     !env.VITE_GRAPHQL_ENDPOINT ||
     !env.VITE_AWS_REGION
   ) {
-    console.error('[Amplify] Missing environment variables');
-    throw new Error('Amplify configuration failed: missing required environment variables');
+    // In environments without full backend (e.g. static marketing build),
+    // skip Amplify configuration instead of throwing. Auth/API features
+    // will simply be unavailable, but the rest of the site works.
+    console.warn('[Amplify] Missing environment variables, skipping configuration');
+    return;
   }
 
   Amplify.configure({
@@ -70,11 +73,9 @@ async function initializeAmplify(): Promise<void> {
   console.log('[Amplify] Configuration complete ✅');
 }
 
-// Auto-initialize on import
+// Auto-initialize on import (no-op when env vars are missing)
 if (typeof window !== 'undefined') {
-  initializeAmplify().catch((err) => {
-    console.error('[Amplify] Auto-initialization failed:', err);
-  });
+  void initializeAmplify();
 }
 
 export default Amplify;

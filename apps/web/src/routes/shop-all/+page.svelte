@@ -3,14 +3,14 @@
 </svelte:head>
 
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { basket } from '$lib/stores/basket';
-	import { bagProducts, macrameProducts, PLACEHOLDER_IMG } from '$lib/data/products';
+import { goto } from '$app/navigation';
+import { bagProducts, macrameProducts, PLACEHOLDER_IMG } from '$lib/data/products';
+import { basket } from '$lib/stores/basket';
 
-	function addToBasket(product: { name: string; price: number; image: string }) {
-		basket.add({ name: product.name, price: product.price, img: product.image });
-		alert(`${product.name} added to basket!`);
-	}
+function addToBasket(product: { name: string; price: number; image: string }) {
+  basket.add({ name: product.name, price: product.price, img: product.image });
+  alert(`${product.name} added to basket!`);
+}
 </script>
 
 <div class="container">
@@ -25,7 +25,14 @@
 		{#each bagProducts as product}
 			<article class="card">
 				<div role="button" tabindex="0" class="product-image-container" style="cursor: pointer" onclick={() => goto(`/product/${product.slug}`)} onkeydown={(e) => e.key === 'Enter' && goto(`/product/${product.slug}`)}>
-					<img src={product.image} alt={product.name} class="product-image" onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)} />
+					<img
+						src={product.image}
+						alt={product.name}
+						class="product-image"
+						loading="lazy"
+						decoding="async"
+						onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)}
+					/>
 				</div>
 				<div class="card__body">
 					<h3 class="title">{product.name}</h3>
@@ -44,7 +51,14 @@
 		{#each macrameProducts as product}
 			<article class="card">
 				<div role="button" tabindex="0" class="product-image-container" style="cursor: pointer" onclick={() => goto(`/product/${product.slug}`)} onkeydown={(e) => e.key === 'Enter' && goto(`/product/${product.slug}`)}>
-					<img src={product.image} alt={product.name} class="product-image" onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)} />
+					<img
+						src={product.image}
+						alt={product.name}
+						class="product-image"
+						loading="lazy"
+						decoding="async"
+						onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)}
+					/>
 				</div>
 				<div class="card__body">
 					<h3 class="title">{product.name}</h3>

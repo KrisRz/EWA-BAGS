@@ -1,17 +1,19 @@
 <svelte:head>
 	<title>Eva Bags Handmade Bags</title>
 	<meta name="description" content="Luxury handmade bags and macramé designs crafted in the UK." />
+	<link rel="preload" as="image" href="/img/products/hero-bags-optimized.jpg" imagesrcset="/img/products/hero-bags-optimized.jpg 1x" />
+	<link rel="preload" as="image" href="/img/products/hero-macrame.jpg" imagesrcset="/img/products/hero-macrame.jpg 1x" />
 </svelte:head>
 
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { basket } from '$lib/stores/basket';
-	import { bestsellers, PLACEHOLDER_IMG } from '$lib/data/products';
+import { goto } from '$app/navigation';
+import { bestsellers, PLACEHOLDER_IMG } from '$lib/data/products';
+import { basket } from '$lib/stores/basket';
 
-	function addToBasket(product: { name: string; price: number; image: string }) {
-		basket.add({ name: product.name, price: product.price, img: product.image });
-		alert(`${product.name} added to basket!`);
-	}
+function addToBasket(product: { name: string; price: number; image: string }) {
+  basket.add({ name: product.name, price: product.price, img: product.image });
+  alert(`${product.name} added to basket!`);
+}
 </script>
 
 <section class="hero">
@@ -26,20 +28,20 @@
 	<div class="grid">
 		<div class="card">
 			<a href="/bags-collection">
-				<img src="/img/products/hero-bags.jpg" alt="Collection Bags" />
+				<img src="/img/products/hero-bags-optimized.jpg" alt="Collection Bags" loading="eager" decoding="async" />
 			</a>
 			<div class="card__body">
-				<h3 class="title">Bags Collection</h3>
+				<h2 class="title">Bags Collection</h2>
 				<p>Discover our range of handmade bags.</p>
 				<a href="/bags-collection" class="btn" style="margin-top: 10px; display: inline-block">View Collection</a>
 			</div>
 		</div>
 		<div class="card">
 			<a href="/macrame-collection">
-				<img src="/img/products/hero-macrame.jpg" alt="Collection Macrame" />
+				<img src="/img/products/hero-macrame.jpg" alt="Collection Macrame" loading="eager" decoding="async" />
 			</a>
 			<div class="card__body">
-				<h3 class="title">Macramé Collection</h3>
+				<h2 class="title">Macramé Collection</h2>
 				<p>Unique pieces made with macramé cord.</p>
 				<a href="/macrame-collection" class="btn" style="margin-top: 10px; display: inline-block">View Collection</a>
 			</div>
@@ -56,7 +58,14 @@
 		{#each bestsellers as product}
 			<article class="card">
 				<div class="product-image-container" role="button" tabindex="0" onclick={() => goto(`/product/${product.slug}`)} onkeydown={(e) => e.key === 'Enter' && goto(`/product/${product.slug}`)}>
-					<img src={product.image} alt={product.name} class="product-image" onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)} />
+					<img
+						src={product.image}
+						alt={product.name}
+						class="product-image"
+						loading="lazy"
+						decoding="async"
+						onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)}
+					/>
 				</div>
 				<div class="card__body">
 					<h3 class="title">{product.name}</h3>

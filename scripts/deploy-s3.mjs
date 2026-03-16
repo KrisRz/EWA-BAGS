@@ -17,7 +17,31 @@ if (existsSync(fallbackHtml)) {
   copyFileSync(fallbackHtml, indexHtml);
   console.log('Copied 200.html to index.html for root path.');
 }
-execSync('aws s3 sync apps/web/build s3://ewabags --delete', { stdio: 'inherit', cwd: process.cwd() });
+
+// 1) Sync all files normally
+execSync('aws s3 sync apps/web/build s3://ewabags --delete', {
+  stdio: 'inherit',
+  cwd: process.cwd(),
+});
+
+// 2) Apply long-lived cache headers for static assets (best practice)
+// HTML: short cache (5 minutes) so deployments propagate quickly
+execSync(
+  'aws s3 cp apps/web/build s3://ewabags --recursive --exclude "*" --include "*.html" --cache-control "public,max-age=300,must-revalidate" --metadata-directive REPLACE',
+  { stdio: 'inherit', cwd: process.cwd() },
+);
+
+// Images: cache for 24h, safe for non-versioned assets
+execSync(
+  'aws s3 cp apps/web/build s3://ewabags --recursive --exclude "*" --include "*.jpg" --include "*.jpeg" --include "*.png" --include "*.webp" --cache-control "public,max-age=86400,immutable" --metadata-directive REPLACE',
+  { stdio: 'inherit', cwd: process.cwd() },
+);
+
+// Static JS/CSS/fonts/SVG: longer cache since filenames are hashed by SvelteKit or are static assets
+execSync(
+  'aws s3 cp apps/web/build s3://ewabags --recursive --exclude "*" --include "*.js" --include "*.css" --include "*.svg" --include "*.woff" --include "*.woff2" --cache-control "public,max-age=31536000,immutable" --metadata-directive REPLACE',
+  { stdio: 'inherit', cwd: process.cwd() },
+);
 
 if (distId) {
   console.log('Creating CloudFront invalidation...');

@@ -1,16 +1,18 @@
 <script lang="ts">
-	import '../app.css';
-	import { browser } from '$app/environment';
-	import { basket } from '$lib/stores/basket';
+import '../app.css';
+import { browser } from '$app/environment';
+import { basket } from '$lib/stores/basket';
 
-	let { children } = $props();
+let { children } = $props();
 
-	$effect(() => {
-		if (browser) {
-			basket.init();
-			import('$lib/amplify');
-		}
-	});
+$effect(() => {
+  if (browser) {
+    basket.init();
+    if (import.meta.env.VITE_ENABLE_AMPLIFY === 'true') {
+      import('$lib/amplify');
+    }
+  }
+});
 </script>
 
 <div class="eva">
@@ -31,7 +33,9 @@
 		</div>
 	</header>
 
-	{@render children?.()}
+	<main id="main-content">
+		{@render children?.()}
+	</main>
 
 	<footer>
 		<div class="container usps footer-usps">

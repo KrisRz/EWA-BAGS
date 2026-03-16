@@ -84,6 +84,7 @@ export default $config({
         VITE_GRAPHQL_ENDPOINT: api.url,
         VITE_TABLE_NAME: table.name,
         VITE_STAGE: $app.stage,
+        VITE_ENABLE_AMPLIFY: 'true',
       },
     });
 

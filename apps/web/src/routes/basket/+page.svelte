@@ -3,8 +3,8 @@
 </svelte:head>
 
 <script lang="ts">
-	import { basket } from '$lib/stores/basket';
-	import { PLACEHOLDER_IMG } from '$lib/data/products';
+import { PLACEHOLDER_IMG } from '$lib/data/products';
+import { basket } from '$lib/stores/basket';
 </script>
 
 <div class="container">
@@ -21,7 +21,13 @@
 		<div>
 			{#each $basket as item, index}
 				<div class="basket-item">
-					<img src={item.img} alt={item.name} onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)} />
+					<img
+						src={item.img}
+						alt={item.name}
+						loading="lazy"
+						decoding="async"
+						onerror={(e) => (e.currentTarget!.src = PLACEHOLDER_IMG)}
+					/>
 					<div class="basket-item-info">
 						<div class="basket-item-name">{item.name}</div>
 						<div class="basket-item-price">£{item.price}</div>
